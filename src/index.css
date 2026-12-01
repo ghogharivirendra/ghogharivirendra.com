@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-primary: #f7f8f5;
+    --bg-surface: #ffffff;
+    --bg-elevated: #eef1eb;
+    --text-primary: #111517;
+    --text-secondary: #4a555b;
+    --border-subtle: rgba(17, 21, 23, 0.1);
+    --accent-main: #059669;
+    --accent-highlight: #10b981;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --bg-primary: #0b0d0e;
+    --bg-surface: #121619;
+    --bg-elevated: #171c20;
+    --text-primary: #f2f4f0;
+    --text-secondary: #9aa5ab;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --accent-main: #10b981;
+    --accent-highlight: #b6f542;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(16, 185, 129, 0.28);
+    color: inherit;
+  }
+}
+
+/* Architectural subtle background grid */
+.bg-architect-grid {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle scrollbar styling */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.5);
+}
